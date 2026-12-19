@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: inventory-api
+server:
+  port: 9090
+app:
+  welcome-message: Welcome from production profile
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+info:
+  app:
+    name: Foundation Demo
+    description: Demo application for Spring Boot setup

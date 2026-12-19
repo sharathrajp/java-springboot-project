@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: inventory-api
+server:
+  port: 8080
+app:
+  welcome-message: Welcome from default profile
