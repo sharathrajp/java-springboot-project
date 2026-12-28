@@ -5,3 +5,17 @@ server:
   port: 8080
 app:
   welcome-message: Welcome from default profile
+datasource:
+    url: jdbc:h2:mem:inventorydb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+jpa:
+    hibernate:
+    ddl-auto: create
+    show-sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+h2:
+    console:
+    enabled: true
+    path: /h2-console
