@@ -19,3 +19,31 @@ h2:
     console:
     enabled: true
     path: /h2-console
+# Expose selected actuator endpoints over HTTP
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,loggers
+
+  # Show health details
+  endpoint:
+    health:
+      show-details: always
+
+  # Enable custom application information
+  info:
+    env:
+      enabled: true
+
+# Custom application information
+info:
+  app:
+    name: Observability Demo
+    version: 1.0.0
+    description: Spring Boot REST API with actuator support
+
+logging:
+  level:
+    root: INFO
+    com.example.observability: INFO

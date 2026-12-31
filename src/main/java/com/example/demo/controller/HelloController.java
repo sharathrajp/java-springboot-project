@@ -6,6 +6,8 @@ import com.example.demo.model.Product;
 import com.example.demo.service.GreetingService;
 import com.example.demo.service.ProductService;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +19,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
 @RestController
-@RequestMapping("/api/products")
+@RequestMapping("/api/hellow")
 public class HelloController {
 
     private final Map<Long, Product> productStore = new HashMap<>();
@@ -74,5 +76,8 @@ public class HelloController {
                 .location(URI.create("/api/products/" + saved.getId()))
                 .body(saved);
     }
+
+    // Create a logger for this class
+    private static final Logger log = LoggerFactory.getLogger(HelloController.class);
 
 }
