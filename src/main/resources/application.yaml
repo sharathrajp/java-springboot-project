@@ -1,4 +1,9 @@
 spring:
+  security:
+    user:
+      name: admin
+      password: admin123
+      roles: ACTUATOR
   application:
     name: inventory-api
 server:
@@ -22,9 +27,16 @@ h2:
 # Expose selected actuator endpoints over HTTP
 management:
   endpoints:
+    health:
+      show-details: when_authorized
     web:
       exposure:
         include: health,info,loggers
+  observations:
+    http:
+      server:
+        requests:
+          name: http.server.requests
 
   # Show health details
   endpoint:
@@ -47,3 +59,5 @@ logging:
   level:
     root: INFO
     com.example.observability: INFO
+
+
